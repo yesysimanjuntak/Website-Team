@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafaci Dessert - Artisan Dessert Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fefaf5;
+            color: #2d2a24;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid #eee8e0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #c47a5a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d2a24;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #c47a5a;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-left h1 span {
+            color: #c47a5a;
+            font-style: italic;
+        }
+
+        .hero-left p {
+            font-size: 18px;
+            color: #6b6258;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-bake {
+            background: #2d2a24;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-bake:hover {
+            background: #c47a5a;
+            transform: translateY(-2px);
+        }
+
+        .hero-right {
+            background: #f5ede4;
+            border-radius: 30px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero-right img {
+            width: 100%;
+            border-radius: 20px;
+            height: 400px;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .slideshow-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: #c47a5a;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .section-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #c47a5a;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .cake-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .cake-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .cake-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .cake-card:hover .cake-image {
+            transform: scale(1.03);
+        }
+
+        .cake-info {
+            padding: 20px;
+        }
+
+        .cake-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cake-desc {
+            font-size: 14px;
+            color: #6b6258;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .cake-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #c47a5a;
+        }
+
+        .cake-price small {
+            font-size: 13px;
+            font-weight: normal;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #f5ede4;
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 80px;
+        }
+
+        .featured-left h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .featured-left p {
+            color: #6b6258;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .featured-img {
+            width: 100%;
+            border-radius: 20px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* ========== TEAM SECTION STYLES ========== */
+        .team-section {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Aturan khusus untuk semua foto team */
+        .team-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: center 30%;
+            background: #f5ede4;
+        }
+
+        /* Aturan khusus untuk foto Fadilla (zoom out / lebih jauh) */
+        .team-card:last-child .team-image {
+            object-position: center 40%;
+            transform: scale(0.95);
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .team-position {
+            color: #c47a5a;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .team-desc {
+            font-size: 14px;
+            color: #6b6258;
+            line-height: 1.5;
+        }
+
+        .designer-info {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #eee8e0;
+            border-bottom: 1px solid #eee8e0;
+            margin-bottom: 60px;
+        }
+
+        .designer-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .designer-title {
+            color: #c47a5a;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #6b6258;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .modal-img {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2d2a24;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .modal-btn:hover {
+            background: #c47a5a;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-left h1 { font-size: 42px; }
+            .featured { grid-template-columns: 1fr; }
+            .cake-grid { grid-template-columns: 1fr; }
+            .team-grid { 
+                grid-template-columns: 1fr;
+                gap: 30px;
+                max-width: 350px;
+            }
+            .team-image {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="navbar">
+        <div class="logo">Rafaci <span>Dessert</span></div>
+        <div class="nav-links">
+            <a onclick="scrollToSection('explore')">Explore</a>
+            <a onclick="scrollToSection('cakes')">Cakes</a>
+            <a onclick="scrollToSection('team')">Team</a>
+            <a onclick="scrollToSection('contact')">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-left">
+            <h1>Where every <span>bite</span><br>tells a story</h1>
+            <p>Hidangan penutup artisan buatan tangan yang dibuat dengan cinta, bahan-bahan premium, dan sentuhan magis. Rasakan perpaduan sempurna antara rasa dan seni</p>
+            <button class="btn-bake" id="exploreBtn">🍰 Explore Our Cakes</button>
+        </div>
+        <div class="hero-right">
+            <img id="heroImage" src="1.jpg" alt="Hero Cake">
+            <div class="slideshow-indicators" id="heroIndicators"></div>
+        </div>
+    </div>
+
+    <!-- Explore Section -->
+    <div id="explore">
+        <div class="section-label">Explore</div>
+        <div class="section-title">Choose your favorite</div>
+    </div>
+    
+    <!-- Cake Grid -->
+    <div id="cakes"></div>
+    <div class="cake-grid" id="cakeGrid"></div>
+
+    <!-- Featured Section -->
+    <div class="featured">
+        <div class="featured-left">
+            <div class="section-label">Signature Dessert</div>
+            <h2>Aneka Dessert Pilihan dengan Rasa yang Istimewa</h2>
+            <p>Dibuat menggunakan bahan-bahan berkualitas dan proses yang teliti untuk menghadirkan dessert yang lezat, lembut, dan berkesan di setiap gigitan. Cocok dinikmati kapan saja atau sebagai sajian spesial untuk orang tersayang.</p>
+            <button class="btn-bake" id="orderNowBtn">Order Now →</button>
+        </div>
+        <div>
+            <img class="featured-img" src="https://placehold.co/500x350/f5ede4/2d2a24?text=Signature+Cake" alt="Featured Cake">
+        </div>
+    </div>
+
+    <!-- ========== TEAM SECTION ========== -->
+    <div class="team-section" id="team">
+        <div class="section-label">TIM KAMI</div>
+        <div class="section-title">Kenalan Yuk!</div>
+        <div class="team-grid" id="teamGrid"></div>
+    </div>
+
+    <div class="designer-info" id="contact">
+        <div class="designer-name">Rafaci Dessert — Artisan Dessert Studio</div>
+        <div class="designer-title">by Yesy Simanjuntak, Rani Indah Sari, Fadilla Amanah</div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Rafaci Dessert — Artisan Dessert Studio</p>
+    <p style="margin-top: 10px; font-size: 14px;">📍 Medan | 📞 +62 822 6805 3242 | @rafaci.dessert</p>
+</footer>
+
+<!-- Modal -->
+<div id="cakeModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <img class="modal-img" id="modalImg" src="" alt="Cake">
+        <h2 id="modalName"></h2>
+        <p id="modalDesc" style="margin: 10px 0; color: #6b6258;"></p>
+        <div class="cake-price" id="modalPrice"></div>
+        <button class="modal-btn" id="modalOrderBtn">🛒 Order via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    // DATA PRODUK
+    const cakes = [
+        {
+            id: 1,
+            name: "Choco sweet cake",
+            desc: "Rich Belgian chocolate layers with ganache frosting",
+            price: 70000,
+            oldPrice: 85000,
+            image: "3.jpg"
+        },
+        {
+            id: 2,
+            name: "Strawberry Velvet",
+            desc: "Strawberry velvet lembut dengan perpaduan krim manis dan rasa stroberi segar",
+            price: 79000,
+            oldPrice: 90000,
+            image: "5.jpg"
+        },
+        {
+            id: 3,
+            name: "Strawberry fresh cake",
+            desc: "Cake stroberi segar dengan krim lembut dan rasa manis buah yang ringan",
+            price: 85000,
+            oldPrice: 125000,
+            image: "4.jpg"
+        },
+        {
+            id: 4,
+            name: "American bluberry cake",
+            desc: "Blueberry cake ala Amerika dengan rasa manis segar dan tekstur lembut",
+            price: 65000,
+            oldPrice: 70000,
+            image: "2.jpg"
+        },
+        {
+            id: 5,
+            name: "Tiramisu Classico cake",
+            desc: "dengan perpaduan kopi espresso dan krim mascarpone lembut",
+            price: 70000,
+            oldPrice: 95000,
+            image: "6.jpg"
+        },
+        {
+            id: 6,
+            name: "Matcha cake",
+            desc: "Matcha cake lembut dengan aroma teh hijau dan rasa manis yang creamy",
+            price: 80000,
+            oldPrice: 125000,
+            image: "7.jpg"
+        },
+        {
+            id: 7,
+            name: "Oreo cake ",
+            desc: "lembut dengan perpaduan krim manis dan taburan Oreo crunchy",
+            price: 77000,
+            oldPrice: 90000,
+            image: "8.jpg"
+        },
+        {
+            id: 8,
+            name: "Chees cake",
+            desc: "Cheesecake lembut dengan rasa creamy dan manis yang lumer di mulut",
+            price: 85000,
+            oldPrice: 120000,
+            image: "9.jpg"
+        },
+        {
+            id: 9,
+            name: "dessert gren tea",
+            desc: "Dessert green tea dengan rasa matcha lembut dan manis yang menyegarkan",
+            price: 55000,
+            oldPrice: 75000,
+            image: "10.jpg"
+        }
+    ];
+
+    // ========== DATA TEAM (3 ORANG) ==========
+    const team = [
+        {
+            id: 1,
+            name: "Yesy Simanjuntak",
+            position: "Owner 1",
+            desc: "Pendiri & pemilik Rafaci Dessert, bertanggung jawab atas visi dan misi brand.",
+            image: "26.jpg"
+        },
+        {
+            id: 2,
+            name: "Rani Indah Sari",
+            position: "Owner 2",
+            desc: "Mengurus operasional dan memastikan setiap produk berkualitas.",
+            image: "29.webp"
+        },
+        {
+            id: 3,
+            name: "Fadilla Amanah",
+            position: "Owner 3",
+            desc: "Bertanggung jawab atas inovasi rasa dan pengembangan menu.",
+            image: "30.jpeg"
+        }
+    ];
+
+    // ========== HERO IMAGE SLIDESHOW ==========
+    const heroImages = [
+        "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg",
+        "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    let slideshowInterval;
+    const heroImageElement = document.getElementById("heroImage");
+    
+    function createIndicators() {
+        const container = document.getElementById("heroIndicators");
+        container.innerHTML = "";
+        heroImages.forEach((_, index) => {
+            const dot = document.createElement("div");
+            dot.classList.add("indicator");
+            if (index === currentImageIndex) dot.classList.add("active");
+            dot.onclick = () => goToImage(index);
+            container.appendChild(dot);
+        });
+    }
+    
+    function updateIndicators() {
+        const dots = document.querySelectorAll(".indicator");
+        dots.forEach((dot, idx) => {
+            if (idx === currentImageIndex) {
+                dot.classList.add("active");
+            } else {
+                dot.classList.remove("active");
+            }
+        });
+    }
+    
+    function goToImage(index) {
+        clearInterval(slideshowInterval);
+        currentImageIndex = index;
+        heroImageElement.src = heroImages[currentImageIndex];
+        updateIndicators();
+        startSlideshow();
+    }
+    
+    function nextImage() {
+        currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+        heroImageElement.src = heroImages[currentImageIndex];
+        updateIndicators();
+    }
+    
+    function startSlideshow() {
+        slideshowInterval = setInterval(nextImage, 4000);
+    }
+    
+    heroImageElement.style.cursor = "pointer";
+    heroImageElement.onclick = () => {
+        nextImage();
+        clearInterval(slideshowInterval);
+        startSlideshow();
+    };
+    
+    createIndicators();
+    startSlideshow();
+
+    // RENDER CAKES
+    function renderCakes() {
+        const grid = document.getElementById("cakeGrid");
+        grid.innerHTML = cakes.map(cake => `
+            <div class="cake-card" onclick="openModal(${cake.id})">
+                <img class="cake-image" src="${cake.image}" alt="${cake.name}" 
+                     onerror="this.src='https://placehold.co/600x500/f5ede4/2d2a24?text=No+Image'">
+                <div class="cake-info">
+                    <div class="cake-name">${cake.name}</div>
+                    <div class="cake-desc">${cake.desc.substring(0, 60)}${cake.desc.length > 60 ? '...' : ''}</div>
+                    <div class="cake-price">
+                        Rp ${cake.price.toLocaleString('id-ID')}
+                        ${cake.oldPrice ? `<small>Rp ${cake.oldPrice.toLocaleString('id-ID')}</small>` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // RENDER TEAM
+    function renderTeam() {
+        const teamGrid = document.getElementById("teamGrid");
+        teamGrid.innerHTML = team.map((member, index) => {
+            // Khusus untuk Fadilla (index ke-2), tambahkan class khusus
+            const specialClass = index === 2 ? 'team-card-fadilla' : '';
+            return `
+                <div class="team-card ${specialClass}">
+                    <img class="team-image" src="${member.image}" alt="${member.name}" 
+                         onerror="this.src='https://placehold.co/600x600/f5ede4/2d2a24?text=No+Image'">
+                    <div class="team-info">
+                        <div class="team-name">${member.name}</div>
+                        <div class="team-position">${member.position}</div>
+                        <div class="team-desc">${member.desc}</div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // MODAL FUNCTIONS
+    let selectedCake = null;
+    
+    function openModal(id) {
+        selectedCake = cakes.find(c => c.id === id);
+        if (!selectedCake) return;
+        
+        document.getElementById("modalImg").src = selectedCake.image;
+        document.getElementById("modalName").innerText = selectedCake.name;
+        document.getElementById("modalDesc").innerText = selectedCake.desc;
+        document.getElementById("modalPrice").innerHTML = `Rp ${selectedCake.price.toLocaleString('id-ID')} ${selectedCake.oldPrice ? `<small>Rp ${selectedCake.oldPrice.toLocaleString('id-ID')}</small>` : ''}`;
+        document.getElementById("cakeModal").style.display = "flex";
+    }
+    
+    document.querySelector(".modal-close").onclick = () => {
+        document.getElementById("cakeModal").style.display = "none";
+    };
+    
+    window.onclick = (e) => {
+        if (e.target === document.getElementById("cakeModal")) {
+            document.getElementById("cakeModal").style.display = "none";
+        }
+    };
+    
+    document.getElementById("modalOrderBtn").onclick = () => {
+        if (!selectedCake) return;
+        const message = `Halo Rafaci Dessert, saya mau order cake:%0A%0A🍰 *${selectedCake.name}*%0AHarga: Rp ${selectedCake.price.toLocaleString()}%0A%0ATolong infokan stock ya. Terima kasih!`;
+        window.open(`https://wa.me/6282268053242?text=${message}`, "_blank");
+    };
+    
+    document.getElementById("orderNowBtn").onclick = () => {
+        const message = `Halo Rafaci Dessert, saya tertarik dengan Signature Collection cake. Tolong infokan menu lengkapnya. Terima kasih!`;
+        window.open(`https://wa.me/6282268053242?text=${encodeURIComponent(message)}`, "_blank");
+    };
+    
+    document.getElementById("exploreBtn").onclick = () => {
+        document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+    };
+    
+    function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+        }
+    }
+    
+    renderCakes();
+    renderTeam();
+    
+    console.log("✨ Rafaci Dessert Website siap! ✨");
+    console.log("👥 Tim: Yesy Simanjuntak, Rani Indah Sari, Fadilla Amanah");
+    console.log("📞 Nomor WhatsApp admin: 082268053242");
+</script>
+</body>
+</html>
